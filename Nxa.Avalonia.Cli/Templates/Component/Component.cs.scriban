@@ -1,0 +1,14 @@
+namespace {{ namespace }};
+
+public class {{ name }} : ViewBase
+{
+    protected override object Build() =>
+        new StackPanel()
+            .Children(
+                new TextBlock()
+                    .Text("{{ name }}")
+            );
+
+    protected override Style Style() =>
+        new Style();
+}

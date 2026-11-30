@@ -1,0 +1,22 @@
+using Nxa.Avalonia.Bloc;
+namespace {{ namespace }};
+
+public class {{ name }}Bloc : BlocBase<{{ name }}State, {{ name }}Event>
+{
+    public {{ name }}Bloc() : base(new {{ name }}State())
+    {
+        On<{{ name }}IncrementEvent>(HandleIncrement);
+    }
+
+    private Task HandleIncrement({{ name }}IncrementEvent evt)
+    {
+        // Handle event
+        return Task.CompletedTask;
+    }
+}
+
+public record {{ name }}State;
+
+public interface {{ name }}Event;
+
+public record {{ name }}IncrementEvent : {{ name }}Event;
