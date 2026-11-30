@@ -7,7 +7,7 @@ var root = new RootCommand("Nxa Avalonia CLI");
 var generateCommand = new Command("generate", "Generate project files");
 
 generateCommand.Add(CreateGeneratorCommand("component"));
-generateCommand.Add(CreateGeneratorCommand("route"));
+// generateCommand.Add(CreateGeneratorCommand("route"));
 generateCommand.Add(CreateGeneratorCommand("bloc"));
 
 root.Add(generateCommand);
