@@ -10,9 +10,12 @@
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>nac</ToolCommandName>
     <PackageId>Nxa.Avalonia.Cli</PackageId>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Authors>NxaLab</Authors>
     <Description>CLI for creating and managing Nxa Avalonia projects.</Description>
+    <PackageReleaseNotes>
+      Fix Component template
+    </PackageReleaseNotes>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
   </PropertyGroup>
