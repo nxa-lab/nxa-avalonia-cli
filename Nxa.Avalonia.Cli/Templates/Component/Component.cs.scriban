@@ -1,17 +1,42 @@
 using Avalonia.Controls;
 using Avalonia.Markup.Declarative;
-using Avalonia.Styling;
+using CommunityToolkit.Mvvm.ComponentModel;
+using Avalonia.Data;
+using Avalonia.LogicalTree;
 
 namespace {{ namespace }};
 
-public class {{ name }} : ViewBase
+public partial class {{ name }}() : ViewBase<{{ name }}.State>(new State())
 {
-    protected override object Build() =>
-        new StackPanel()
+    public partial class State: ObservableObject
+    {
+        [ObservableProperty]
+        public partial int Value {get;set;} = 0;
+    }
+    protected override void OnAttachedToLogicalTree(LogicalTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToLogicalTree(e);
+        // Registration of handlers
+    }
+    protected override void OnDetachedFromLogicalTree(LogicalTreeAttachmentEventArgs e)
+    {
+        base.OnDetachedFromLogicalTree(e);
+        // Unregister handlers
+    }
+    protected override object Build(State vm){
+
+        return new StackPanel()
             .Children(
                 new TextBlock()
-                    .Text("{{ name }}")
+                    .Text("{{ name }}"),
+                new TextBlock()
+                    .BindValue(TextBlock.TextProperty,new Binding(nameof(State.Value))
+                    {
+                        Source=vm,
+                        Mode=BindingMode.OneWay
+                    })
             );
+    }
 
     protected override StyleGroup? BuildStyles()
     {
